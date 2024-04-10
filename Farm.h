@@ -23,16 +23,30 @@ using namespace std;
 class Activity
 {
 	public:
-		Activity(void); //Should I have two main constructors? I saw this in lab
+		Activity(void); //default constructor
 		Activity(string & a_name); //for the names
 		~Activity(void); //destructor
-		float Cost(void); //all activities have a cost
-		float OpHours(void);
-		int Schedule(void);
+		
+
 	
 	protected:
-		string the_name;
+		string the_name; //name of activity?
+		float cost; //cost of activity
+		string OpHours;//might be shared by whole farm
 };
 
+class FarmNode: public Activity
+{
+	public:
+		FarmNode(void);//default constructor
+		FarmNode(FarmNode & to_copy);//copy constructor
+		int set_next(FarmNode * new_next);//used to set next node, whether it be nullptr or whatever
+		FarmNode *& get_next();//will return next
+		bool has_next();//returns 0/1 depending on if(next)
+	
+	private:
+		FarmNode * next;//pointer to nextnode;
+
+};
 
 

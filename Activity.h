@@ -31,14 +31,46 @@ class pettingZoo: public Activity
 class Strawberry: public Activity
 {
 	public:
-		Strawberry(void);
-		~Strawberry(void);
-		int pickBerries(void);
-		int weighBerries(void);
-		int washBerries(void);
+		Strawberry(void);//constructor
+		~Strawberry(void);//destructor
+		int display(void);
+		
+		int pickBerries(void); //ARR, each indice is a basket, each node has a different type of berry
+		int weighBerries(void);//all berries will be same weight for simplicity. Will need to traverse the arr to calculate
+		int washBerries(void);//not exactly sure how to translate this to code yet
 
 	protected:
-		int numBaskets;
-		float basketWeight;
+		int numBaskets; //suppose this would be size of ARR
+		float basketWeight;//will assign this to weighBerries()
+		char * berryType;
+	
+	private:
+		int display(FarmNode * head[]);	
+
+		FarmNode * head[]; //ARR of FarmNodes
 };
+
+class Dairy: public Activity
+{
+	public:
+		Dairy(void);//constructor
+		~Dairy(void);// destructor
+		int display(void);
+
+		int milk(void); //adds to amountMilk
+		int Pasteurize(void);//just a fun function
+		int Bottle(void);//numBottles depends on amountMilk
+
+	protected:
+		int numBottles; 
+		bool goldenBottle;//fun thing, golden bottle means it's free
+		int amountMilk;
+	
+	private:
+		int display(FarmNode * rear);	
+
+		FarmNode * rear;
+	
+};
+
 
