@@ -19,7 +19,7 @@ class pettingZoo: public Activity
 {
 	public:
 		pettingZoo(void); //constructor:)
-		~pettingZoo(void); //destructor
+		~pettingZoo(void); //destructor (edit) do I even need a destructor here? don't think I have dynamic memory
 		int sanitizeHands(void); //gotta have clean hands before pets
 		int feedAnimals(void); //feedType will be used here
 		int ReadFacts(void); //fun pamphlet with facts ab animals, could have names
@@ -31,7 +31,8 @@ class pettingZoo: public Activity
 class Strawberry: public Activity
 {
 	public:
-		Strawberry(void);//constructor
+		Strawberry(void);//default constructor
+		Strawberry(Strawberry & to_copy);//copy constructor
 		~Strawberry(void);//destructor
 		int display(void);
 		
@@ -53,9 +54,11 @@ class Strawberry: public Activity
 class Dairy: public Activity
 {
 	public:
-		Dairy(void);//constructor
+		Dairy(void);//default constructor
+		Dairy(Dairy & to_copy);//copy constructor
 		~Dairy(void);// destructor
 		int display(void);
+		int deepCopy(Dairy & to_copy);//deep copy function
 
 		int milk(void); //adds to amountMilk
 		int Pasteurize(void);//just a fun function

@@ -40,6 +40,7 @@ class FarmNode: public Activity
 	public:
 		FarmNode(void);//default constructor
 		FarmNode(FarmNode & to_copy);//copy constructor
+		~FarmNode(void);
 		int set_next(FarmNode * new_next);//used to set next node, whether it be nullptr or whatever
 		FarmNode *& get_next();//will return next
 		bool has_next();//returns 0/1 depending on if(next)
