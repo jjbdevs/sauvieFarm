@@ -3,7 +3,12 @@
 // 04/09/24
 // Program 1
 // CS302-001
-#include "Farm.h"
+
+#include <iostream>
+#include <string>
+using std::string;
+using namespace std;
+
 
 /*
  * This is my first program in CS302! I am creating
@@ -15,49 +20,72 @@
  * Joshua Brown, Program 1: CS302, 04/09/24
 */
 
+/*
+ * base class
+ * this class has a name string, a cost for each activity, and the operating hours.
+ * I haven't added the purchase tickets functions yet but plan to do so to use these.
+*/
+class Activity
+{
+	public:
+		Activity(void); //default constructor
+		Activity(string & a_name); //for the names
+		
+	
+	protected:
+		string the_name; //name of activity?
+		float cost; //cost of activity
+		string OpHours;//might be shared by whole farm
+};
+
+/*
+ * class pettingZoo "is an" activity + more. This class has a CLL node derived from it
+ * to store different types of animals. The CLL uses the data members from this class 
+ * to perform different activities.
+*/
 class pettingZoo: public Activity
 {
 	public:
-		pettingZoo(void); //constructor:)
-		~pettingZoo(void); //destructor (edit) do I even need a destructor here? don't think I have dynamic memory
+		pettingZoo(void); //default constructor
+		pettingZoo(string & aSpecies, string & someInfo); 
 		int sanitizeHands(void); //gotta have clean hands before pets
-		int feedAnimals(void); //feedType will be used here
-		int ReadFacts(void); //fun pamphlet with facts ab animals, could have names
-
+	
 	protected:
-		string feedType;
+		 string mySpecies; //species of animal for a specific node
+		 string myInfo; //to read about each animal	
+
 };
 
+/*
+ * class strawberry "is an" activity + more. It also has a name, hours, cost.
+ * This clsas has an Array of linked lists node derived from it, ARRNode,
+ * and ARRBerry is the class that implements the list as it has a head pointer
+ * to the node class.
+*/
 class Strawberry: public Activity
 {
 	public:
 		Strawberry(void);//default constructor
-		Strawberry(Strawberry & to_copy);//copy constructor
-		~Strawberry(void);//destructor
-		int display(void);
-		
-		int pickBerries(void); //ARR, each indice is a basket, each node has a different type of berry
-		int weighBerries(void);//all berries will be same weight for simplicity. Will need to traverse the arr to calculate
+		Strawberry(int numBerries, string BerryType, float berryWeight); 	
+
 		int washBerries(void);//not exactly sure how to translate this to code yet
 
 	protected:
-		int numBaskets; //suppose this would be size of ARR
-		float basketWeight;//will assign this to weighBerries()
-		char * berryType;
-	
-	private:
-		int display(FarmNode * head[]);	
-
-		FarmNode * head[]; //ARR of FarmNodes
+		int numBerries; //number of berries picked
+		string berryType;
+		float berryWeight;//for simplicity they will all be the same weight i think
 };
 
+/*
+ * class Dairy "is an" Activity + more. This class does not have a node derived from it,
+ * and when I come to it I will surely need to use a vector in some way to store data.
+ * I think that this will also be a good class to have a char * as that is a requirement.
+*/
 class Dairy: public Activity
 {
 	public:
 		Dairy(void);//default constructor
 		Dairy(Dairy & to_copy);//copy constructor
-		~Dairy(void);// destructor
-		int display(void);
 		int deepCopy(Dairy & to_copy);//deep copy function
 
 		int milk(void); //adds to amountMilk
@@ -68,11 +96,6 @@ class Dairy: public Activity
 		int numBottles; 
 		bool goldenBottle;//fun thing, golden bottle means it's free
 		int amountMilk;
-	
-	private:
-		int display(FarmNode * rear);	
-
-		FarmNode * rear;
 	
 };
 
