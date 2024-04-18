@@ -2,7 +2,7 @@
 // 04/09/24
 // Program 1
 // CS302-001
-#include "Activity.h"
+#include "Structure.h"
 
 
 /*
@@ -18,7 +18,7 @@
 /*
  * This file will contain functions from my base class, and my three activity classes.
  * i've decided to keep the structure implementaton in seperate files, so this will be
- * a lot of constructors, initialization lists, things like that.
+ * a lot of constructors, initialization lists, things like that in this file.
 */
 
 
@@ -40,11 +40,11 @@ Activity::Activity(string & a_name): the_name(a_name)
 
 //   **   Strawberry Class stuff     **
 //Strawberry default constructor
-Strawberry::Strawberry(void): numBerries(0), berryType("\0"), berryWeight(0.0)
+Strawberry::Strawberry(void): Activity(), numBerries(0), berryType("\0"), berryWeight(0.0)
 {}
 
 //Strawberry copy constructor
-Strawberry::Strawberry(int numBerries, string BerryType, float berryWeight): numBerries(numBerries), berryWeight(berryWeight)
+Strawberry::Strawberry(int numBerries, string & berryType): Activity(berryType), numBerries(numBerries)
 {} //realizing how bad my variable naming conventions are here. I'm going to change it to aNum, aWeight, or something
 
 //Strawberry washBerries function. **I don't know exactly what this entails yet.
@@ -54,5 +54,29 @@ return 0;
 }
 
 
+//   ** pettingZoo Class stuff   **
+//pettingZoo class default constructor
+pettingZoo::pettingZoo(void): Activity()         //mySpecies("\0"), myInfo("\0")
+{}
+
+//pettingZoo copy constructor
+pettingZoo::pettingZoo(string & aSpecies, string & animalInfo): Activity(), mySpecies(aSpecies), myInfo(animalInfo)             //Activity(mySpecies), myInfo(someInfo)
+{}
+
+//pettingZoo constructor for just the species
+pettingZoo::pettingZoo(string & aSpecies): Activity(), mySpecies(aSpecies)
+{}
+
+//Pettingzoo getter for species because I'm not sure how to access it otherwise
+string pettingZoo::printSpecies(void)
+{
+	cout << mySpecies;
+	return mySpecies;
+}
+
+//  ** Dairy Class stuff  **
+//Dairy default constructor
+Dairy::Dairy(void): Activity(), numBottles(0), goldenBottle(false), amountMilk(0)
+{}
 
 

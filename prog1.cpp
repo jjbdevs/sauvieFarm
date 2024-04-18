@@ -2,7 +2,7 @@
 // 04/09/24
 // Program 1
 // CS302-001
-#include "Activity.h"
+#include "Structure.h"
 
 /*
  * This is my first program in CS302! I am creating
@@ -17,6 +17,9 @@
 int main(void)
 {
 
+CLLZoo myObject;
+myObject.build(10);
+myObject.display();
 
 
 	return 0;

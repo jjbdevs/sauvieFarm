@@ -4,12 +4,11 @@
 // Program 1
 // CS302-001
 
-#include <iostream>
+//#include <iostream>
+#include <bits/stdc++.h>
 #include <string>
 using std::string;
 using namespace std;
-
-
 /*
  * This is my first program in CS302! I am creating
  * an application to manage a farm at Sauvie's island
@@ -47,12 +46,19 @@ class pettingZoo: public Activity
 {
 	public:
 		pettingZoo(void); //default constructor
-		pettingZoo(string & aSpecies, string & someInfo); 
+		pettingZoo(string & aSpecies, string & animalInfo);
+		pettingZoo(string & aSpecies);
+		string printSpecies(void);
+
 		int sanitizeHands(void); //gotta have clean hands before pets
 	
 	protected:
-		 string mySpecies; //species of animal for a specific node
+		//animalSpecies mySpecies;	
+		string mySpecies;
+		string myInfo;
+		/*string mySpecies; //species of animal for a specific node
 		 string myInfo; //to read about each animal	
+		*/
 
 };
 
@@ -66,7 +72,7 @@ class Strawberry: public Activity
 {
 	public:
 		Strawberry(void);//default constructor
-		Strawberry(int numBerries, string BerryType, float berryWeight); 	
+		Strawberry(int numBerries, string & BerryType);
 
 		int washBerries(void);//not exactly sure how to translate this to code yet
 
@@ -85,8 +91,6 @@ class Dairy: public Activity
 {
 	public:
 		Dairy(void);//default constructor
-		Dairy(Dairy & to_copy);//copy constructor
-		int deepCopy(Dairy & to_copy);//deep copy function
 
 		int milk(void); //adds to amountMilk
 		int Pasteurize(void);//just a fun function

@@ -29,10 +29,14 @@ class CLLNode: public pettingZoo
 	public:
 		CLLNode(void); //default constructor
 		CLLNode(CLLNode & to_copy); //copy constructor
-		CLLNode(string & mySpecies, string & myInfo); //both params from activity class
-		int set_next(CLLNode * new_next); //setter for next node
+		CLLNode(string & aSpecies, string & myInfo); //both params from activity class
+		CLLNode(string & aSpecies);
+
+	
+		~CLLNode(void); //CLLNode destructor
+		void set_next(CLLNode * new_next); //setter for next node
 		CLLNode *& get_next(void); //getter for next node
-		bool has_next(); //returns 0/1. will be useful for base cases
+		bool has_next(void); //returns 0/1. will be useful for base cases
 
 	private:
 		CLLNode * next;
@@ -41,15 +45,19 @@ class CLLNode: public pettingZoo
 /*
  * class CLLZoo. this class will implement the CLL, building the list, traversing, and
  * reading facts about each animal in each node
+ *    **edit 4/16/24**
+ *    I want this to be a prebuilt CLL, and have the activities be more revolved
+ *    around traversing and using the CLL. For that strategy, I am implementing a
+ *    build function that will fill the CLL with animal names and facts about them.
+ *    The activity in that case would be to traverse the list petting and reading facts
+ *    about animals.
 */
 class CLLZoo
 {
 	public:
 		CLLZoo(void); //default constructor
-		CLLZoo(CLLNode & to_copy); //copy constructor
-		CLLZoo(string & mySpecies, string & myInfo); 
 		~CLLZoo(void);//destructor
-		int build(void);
+		int build(int size);
 	
 		int display(void); 	
 		int petAnimals(void); //traverse list and pet different types of animals
@@ -57,10 +65,11 @@ class CLLZoo
 	
 	private:
 		CLLNode * rear; //head pointer to CLL node class
+		int build(CLLNode *& rear, string & species); //recursive build function	
+		int display(CLLNode * rear);
 
 		int petAnimals(CLLNode * rear); 
 		int readFacts(CLLNode * rear);
-		int display(CLLNode * rear);
 };
 
 /*
@@ -72,12 +81,12 @@ class ARRNode: public Strawberry
 {
 	public:
 		ARRNode(void); //default constructor
+		ARRNode(int aNum, string & aType);
 		ARRNode(ARRNode & to_copy); //copy constructor
-		ARRNode(int numBerries, string berryType, float basketWeight); //for the data members
 		~ARRNode(void); //destructor
-		int set_next(ARRNode * new_next); //sets the next pointer
+		void set_next(ARRNode * new_next); //sets the next pointer
 		ARRNode *& get_next(void); //getter for next node
-		bool has_next(); //returns 0/1. will be useful for base cases
+		bool has_next(void); //returns 0/1. will be useful for base cases
 
 	private:
 		ARRNode * next;//points to next node in list
@@ -94,8 +103,6 @@ class ARRBerry
 {
 	public:
 		ARRBerry(void);//default constructor
-		ARRBerry(ARRNode & to_copy); //copy constructor
-		ARRBerry(int numBerries, string berryType); //for the data members
 		~ARRBerry(void); //destructor
 		int build(void); //prebuilds the list
 
@@ -105,20 +112,13 @@ class ARRBerry
 
 	private:
 		ARRNode ** head;
+		const int SIZE {5};	
+		int build(ARRNode * head[], int index);
+		int buildHelper(ARRNode *& head);
 
 		int display(ARRNode * head[]);
 		int pickBerries(ARRNode * head[]); //traverse the ist, add to numBerries
 };
-
-
-
-
-
-
-
-
-
-
 
 
 
