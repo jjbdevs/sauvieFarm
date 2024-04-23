@@ -29,11 +29,8 @@ class CLLNode: public pettingZoo
 	public:
 		CLLNode(void); //default constructor
 		CLLNode(CLLNode & to_copy); //copy constructor
-		CLLNode(string & aSpecies, string & myInfo); //both params from activity class
-		CLLNode(string & aSpecies);
-
-	
-		~CLLNode(void); //CLLNode destructor
+		CLLNode(string & aSpecies, string & aName); //both params from activity class
+		
 		void set_next(CLLNode * new_next); //setter for next node
 		CLLNode *& get_next(void); //getter for next node
 		bool has_next(void); //returns 0/1. will be useful for base cases
@@ -57,19 +54,25 @@ class CLLZoo
 	public:
 		CLLZoo(void); //default constructor
 		~CLLZoo(void);//destructor
+		CLLZoo(const CLLZoo & to_copy);//copy constructor
+		CLLZoo & operator=(const CLLZoo & src); //assignment operator
 		int build(int size);
-	
-		int display(void); 	
+		int display(void) const;
+
+		int deepCopy(const CLLZoo & to_copy); //wrapper function for deep copy
 		int petAnimals(void); //traverse list and pet different types of animals
-		int readFacts(void); //traverse list and read facts about different animals
+		int checkHappiness(void) const;
+		int buyTickets(void) const;
 	
 	private:
 		CLLNode * rear; //head pointer to CLL node class
-		int build(CLLNode *& rear, string & species); //recursive build function	
-		int display(CLLNode * rear);
+		int build(CLLNode *& rear, string & species, string & name); //recursive build function	
+		int display(CLLNode * rear) const;
 
-		int petAnimals(CLLNode * rear); 
-		int readFacts(CLLNode * rear);
+		int deepCopy(CLLNode *& dest, CLLNode * src);
+		int petAnimals(CLLNode *& rear); 
+		int checkHappiness(CLLNode * rear, int &count) const;
+		int destroy(CLLNode * & rear);
 };
 
 /*
@@ -83,7 +86,6 @@ class ARRNode: public Strawberry
 		ARRNode(void); //default constructor
 		ARRNode(int aNum, string & aType);
 		ARRNode(ARRNode & to_copy); //copy constructor
-		~ARRNode(void); //destructor
 		void set_next(ARRNode * new_next); //sets the next pointer
 		ARRNode *& get_next(void); //getter for next node
 		bool has_next(void); //returns 0/1. will be useful for base cases
@@ -104,21 +106,52 @@ class ARRBerry
 	public:
 		ARRBerry(void);//default constructor
 		~ARRBerry(void); //destructor
+		ARRBerry(const ARRBerry & to_copy);
 		int build(void); //prebuilds the list
+		int deepCopy(const ARRBerry & to_copy); //wrapper function for deep copy
+		ARRBerry & operator=(const ARRBerry & src); //assignment operator
 
-		int display(void); //display function
+		int display(void) const; //display function
 		int pickBerries(void); //traverse the list, different indices are different berries, client will have seperate numBerries
-		int weighBerries(int numBerries); //traverse the list, counts the number of berries(im making them the same weight)
+		float weighBasket(void) const; //traverse the list, counts the number of berries(im making them the same weight)
 
 	private:
 		ARRNode ** head;
 		const int SIZE {5};	
-		int build(ARRNode * head[], int index);
-		int buildHelper(ARRNode *& head);
+		int basketTotal;
 
-		int display(ARRNode * head[]);
-		int pickBerries(ARRNode * head[]); //traverse the ist, add to numBerries
+		int deepCopy(ARRNode *& dest, ARRNode *	src); //recursive deepCopy function
+		int build(ARRNode * head[], int index, vector<string> &berries);//prebuilds the list from a vector of strings for names
+		int buildHelper(ARRNode *& head, string & berryType, int numBushes); //traverses the list sending in new nodes
+		
+		int destroy(ARRNode * head[], int index); //recursive destroy for array traversal
+		int destroy(ARRNode *& head); //recursive destroy for LLL traversal
+
+		int display(ARRNode * head[], int index) const; //traverses the array to display
+		int displayHelper(ARRNode * head) const; //traverses the lists to display
+		
+		int pickBerries(ARRNode * head[], int index); //traverses the array, calls pickHelper
+		int pickHelper(ARRNode *& head); //traverses the lists, adds to basketSize when you want to pick berries
 };
+
+/*
+ * Class menu is my application class. I'm working on it close to when the assignment
+ * is due so I'm not sure that I'll properly get it implemented. 
+*/
+class Application
+{
+	public:
+		int displayMenu(void);
+
+	private:
+		CLLZoo CLLobj;
+		ARRBerry ARRobj;
+		Dairy Dairyobj;
+};
+
+
+
+
 
 
 

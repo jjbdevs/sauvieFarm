@@ -6,7 +6,7 @@
 
 
 /*
- * This is my first program in CS302! I am creating
+j* This is my first program in CS302! I am creating
  * an application to manage a farm at Sauvie's island
  * that has multiple farm activities. My heirarchy of
  * classes have some commonalities that are all pushed
@@ -24,19 +24,25 @@
 
 // **     Activity Class stuff     **
 //Activity default constructor 
-Activity::Activity(void): the_name("\0"), cost(0.0), OpHours("\0")
+Activity::Activity(void): the_name("\0"), numTickets(0), OpHours("\0"), yelpReview(nullptr)
 {}
 
-//Activity copy constructor
+//Activity constructor with params
 Activity::Activity(string & a_name): the_name(a_name)
 {}
 
+//Activity setter function for ticket number
+int Activity::setTickets(int aNum)
+{
+	numTickets = aNum;
+	return numTickets;
+}
 
-/*
- * For the time being, since progress submission 2 requires progress on the Array of linked lists,
- * I am just going to write the constructors for the classess associated with that structure
-*/
-
+//Activity function that returns how many tickets
+int Activity::getTickets(void)
+{
+	return numTickets;
+}
 
 //   **   Strawberry Class stuff     **
 //Strawberry default constructor
@@ -44,8 +50,16 @@ Strawberry::Strawberry(void): Activity(), numBerries(0), berryType("\0"), berryW
 {}
 
 //Strawberry copy constructor
-Strawberry::Strawberry(int numBerries, string & berryType): Activity(berryType), numBerries(numBerries)
+Strawberry::Strawberry(int aNum, string & aType): Activity(aType), numBerries(aNum), berryType(aType), berryWeight(1.7)
 {} //realizing how bad my variable naming conventions are here. I'm going to change it to aNum, aWeight, or something
+
+//Strawberry function to print the node's information since it is protected
+int Strawberry::getType(void) const
+{
+	cout << berryType;
+	return numBerries;
+}
+
 
 //Strawberry washBerries function. **I don't know exactly what this entails yet.
 int Strawberry::washBerries(void)
@@ -56,16 +70,13 @@ return 0;
 
 //   ** pettingZoo Class stuff   **
 //pettingZoo class default constructor
-pettingZoo::pettingZoo(void): Activity()         //mySpecies("\0"), myInfo("\0")
+pettingZoo::pettingZoo(void): Activity(), mySpecies("\0"), myName("\0"), myHappiness(false)         //mySpecies("\0"), myInfo("\0")
 {}
 
-//pettingZoo copy constructor
-pettingZoo::pettingZoo(string & aSpecies, string & animalInfo): Activity(), mySpecies(aSpecies), myInfo(animalInfo)             //Activity(mySpecies), myInfo(someInfo)
+//pettingZoo constructor with params
+pettingZoo::pettingZoo(string & aSpecies, string & aName): Activity(aName), mySpecies(aSpecies), myName(aName), myHappiness(false)             //Activity(mySpecies), myInfo(someInfo)
 {}
 
-//pettingZoo constructor for just the species
-pettingZoo::pettingZoo(string & aSpecies): Activity(), mySpecies(aSpecies)
-{}
 
 //Pettingzoo getter for species because I'm not sure how to access it otherwise
 string pettingZoo::printSpecies(void)
@@ -74,9 +85,33 @@ string pettingZoo::printSpecies(void)
 	return mySpecies;
 }
 
-//  ** Dairy Class stuff  **
-//Dairy default constructor
-Dairy::Dairy(void): Activity(), numBottles(0), goldenBottle(false), amountMilk(0)
-{}
+//Pettingzoo getter for name because same as above comment
+string pettingZoo::printName(void)
+{
+	cout << myName;
+	return myName;
+}
+
+//PettingZoo setter for happiness level
+void pettingZoo::set_happy()
+{
+	myHappiness = true;
+}
+
+//PettingZoo getter for happiness level
+bool pettingZoo::get_happy(void)
+{
+	return myHappiness;
+}
+
+//Application class display function for a list of options that the user can select
+int Application::displayMenu(void)
+{
+return 0;
+}
+
+
+
+
 
 

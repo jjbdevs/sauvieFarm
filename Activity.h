@@ -4,11 +4,14 @@
 // Program 1
 // CS302-001
 
-//#include <iostream>
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
 #include <string>
+#include <unistd.h>
+#include <cstring>
 using std::string;
 using namespace std;
+
 /*
  * This is my first program in CS302! I am creating
  * an application to manage a farm at Sauvie's island
@@ -29,12 +32,15 @@ class Activity
 	public:
 		Activity(void); //default constructor
 		Activity(string & a_name); //for the names
+		int setTickets(int aNum);
+		int getTickets(void);
 		
 	
 	protected:
 		string the_name; //name of activity?
-		float cost; //cost of activity
+		int numTickets; //number of tickets for an activity
 		string OpHours;//might be shared by whole farm
+		char * yelpReview; //to write a positive review
 };
 
 /*
@@ -46,16 +52,19 @@ class pettingZoo: public Activity
 {
 	public:
 		pettingZoo(void); //default constructor
-		pettingZoo(string & aSpecies, string & animalInfo);
-		pettingZoo(string & aSpecies);
+		pettingZoo(string & aSpecies, string & aName);
 		string printSpecies(void);
+		string printName(void);
+		void set_happy();
+		bool get_happy(void);
 
-		int sanitizeHands(void); //gotta have clean hands before pets
+
 	
 	protected:
 		//animalSpecies mySpecies;	
 		string mySpecies;
-		string myInfo;
+		string myName;
+		bool myHappiness;
 		/*string mySpecies; //species of animal for a specific node
 		 string myInfo; //to read about each animal	
 		*/
@@ -72,12 +81,14 @@ class Strawberry: public Activity
 {
 	public:
 		Strawberry(void);//default constructor
-		Strawberry(int numBerries, string & BerryType);
+		Strawberry(int aNum, string & aType);
+		int getType(void) const;
+		int setBasket(int num);//sets how many berries are in the basket total (basketSize)
 
 		int washBerries(void);//not exactly sure how to translate this to code yet
 
 	protected:
-		int numBerries; //number of berries picked
+		int numBerries; //number of berries in a bush
 		string berryType;
 		float berryWeight;//for simplicity they will all be the same weight i think
 };
@@ -92,15 +103,15 @@ class Dairy: public Activity
 	public:
 		Dairy(void);//default constructor
 
-		int milk(void); //adds to amountMilk
+		int Milk(void); //adds to amountMilk
 		int Pasteurize(void);//just a fun function
 		int Bottle(void);//numBottles depends on amountMilk
 
 	protected:
-		int numBottles; 
+		char * patronName; //name of the person buying for receipt purposes
+		vector <int> numBottles; 
 		bool goldenBottle;//fun thing, golden bottle means it's free
 		int amountMilk;
 	
 };
-
 
